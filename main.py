@@ -58,6 +58,24 @@ class Teacher(Person):
 
 students = []
 teachers = []
+try:
+    with open("students.txt", "r") as file:
+
+        for line in file:
+
+            data = line.strip().split(",")
+
+            student = Student(
+                int(data[0]),
+                data[1],
+                int(data[2]),
+                int(data[3])
+            )
+
+            students.append(student)
+
+except FileNotFoundError:
+    pass
 
 while True:
     print("\n===== College Management System =====")
@@ -148,7 +166,11 @@ while True:
         student = Student(roll_no, name, age, marks)
 
         students.append(student)
-        
+
+        with open("students.txt", "a") as file:
+            file.write(
+                 f"{student.roll_no},{student.name},{student.age},{student.get_marks()}\n"
+        )
         print("Student added successfully!")
 
 
@@ -234,6 +256,10 @@ while True:
 
         teachers.append(teacher)
 
+        with open("teachers.txt", "a") as file:
+            file.write(
+                f"{teacher.teacher_id},{teacher.name},{teacher.age},{teacher.get_salary()}\n"
+            )
         print("Teacher added successfully!")
 
     #view teachers
@@ -320,6 +346,14 @@ while True:
                 student.age = new_age
                 student.set_marks(new_marks)
 
+                with open("students.txt", "w") as file:
+
+                    for s in students:
+
+                        file.write(
+                            f"{s.roll_no},{s.name},{s.age},{s.get_marks()}\n"
+            )
+
                 print("Student details updated successfully!")
                 found = True
                 break
@@ -343,6 +377,14 @@ while True:
             if student.roll_no == delete_student_roll_no:
 
                 students.remove(student)
+
+                with open("students.txt", "w") as file:
+
+                    for s in students:
+
+                        file.write(
+                            f"{s.roll_no},{s.name},{s.age},{s.get_marks()}\n"
+                        )
 
                 print("Student deleted successfully!")
 
@@ -424,6 +466,10 @@ while True:
                 teacher.name = new_name
                 teacher.age = new_age
                 teacher.set_salary(new_salary)
+
+                with open("teachers.txt", "w") as file:
+                    for t in teachers:
+                        file.write(f"{t.teacher_id},{t.name},{t.age},{t.get_salary()}\n")    
                 
                 print("Teacher details updated successfully!")
                 found = True
@@ -449,6 +495,11 @@ while True:
             if teacher.teacher_id == delete_teacher_id:
 
                 teachers.remove(teacher)
+
+                with open("teachers.txt", "w") as file:
+
+                    for t in teachers:
+                        file.write(f"{t.teacher_id},{t.name},{t.age},{t.get_salary()}\n")
 
                 print("Teacher deleted successfully!")
 
